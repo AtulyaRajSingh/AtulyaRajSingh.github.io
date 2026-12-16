@@ -1,0 +1,1301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Atulya Raj Singh | AI & Data Science Portfolio</title>
+
+<meta name="description" content="Atulya Raj Singh - Computer Science, Data Science, AI, Machine Learning and Software Development Portfolio.">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --cyan: #00cfff;
+  --blue: #087cff;
+  --purple: #965cff;
+  --bg: #02040a;
+  --card: rgba(8,15,30,.82);
+  --text: #f2f7ff;
+  --muted: #9eabc2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  overflow-x: hidden;
+}
+
+#universe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center,
+    transparent 0%, rgba(2,4,10,.12) 55%, #02040a 100%);
+}
+
+/* NAVIGATION */
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 19px 7%;
+  background: rgba(2,4,10,.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(0,207,255,.15);
+}
+
+.logo {
+  font-family: Orbitron, sans-serif;
+  color: var(--cyan);
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 17px;
+}
+
+nav .links {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #cbd5e1;
+  font-size: 11px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--cyan);
+}
+
+/* GENERAL */
+
+section {
+  padding: 100px 8%;
+  position: relative;
+  scroll-margin-top: 75px;
+}
+
+.heading {
+  text-align: center;
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(23px,4vw,35px);
+  margin-bottom: 45px;
+}
+
+.heading span {
+  color: var(--cyan);
+}
+
+.tag {
+  color: var(--cyan);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(0,207,255,.18);
+  border-radius: 18px;
+  padding: 29px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 45px rgba(0,0,0,.3);
+  transition: .35s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0,207,255,.65);
+  box-shadow: 0 0 30px rgba(0,207,255,.12);
+}
+
+.card h3 {
+  color: var(--cyan);
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+.card p {
+  color: #b9c7dc;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 22px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: 140px;
+}
+
+.hero h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(32px,7vw,76px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg,#fff,#00cfff,#9b68ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero h2 {
+  margin-top: 20px;
+  font-size: clamp(15px,2.5vw,22px);
+  font-weight: 400;
+}
+
+.hero p {
+  max-width: 690px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-top: 23px;
+  font-size: 14px;
+}
+
+.location {
+  color: #9fb3cc;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 14px 27px;
+  border: 1px solid var(--cyan);
+  border-radius: 30px;
+  color: var(--cyan);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--cyan);
+  color: #000;
+  box-shadow: 0 0 30px rgba(0,207,255,.45);
+}
+
+/* SKILLS */
+
+.skill {
+  display: inline-block;
+  padding: 9px 13px;
+  margin: 5px 3px;
+  border-radius: 7px;
+  background: rgba(0,207,255,.07);
+  border: 1px solid rgba(0,207,255,.2);
+  color: #c9f5ff;
+  font-size: 11px;
+  transition: .3s;
+}
+
+.skill:hover {
+  background: rgba(0,207,255,.2);
+  transform: scale(1.06);
+}
+
+/* EDUCATION */
+
+.education-card {
+  position: relative;
+  border-left: 2px solid var(--cyan);
+}
+
+.education-card .date {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.education-card h3 {
+  margin-bottom: 8px;
+}
+
+.education-card h4 {
+  color: #fff;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.education-card p {
+  font-size: 13px;
+}
+
+/* EXPERIENCE */
+
+.experience-card {
+  position: relative;
+}
+
+.experience-card .date {
+  color: var(--cyan);
+  font-size: 11px;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.experience-card h3 {
+  margin-bottom: 9px;
+}
+
+.experience-card .role {
+  color: #fff;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.experience-card .place {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* PROJECTS */
+
+.project-card {
+  min-height: 190px;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card .number {
+  font-family: Orbitron,sans-serif;
+  font-size: 32px;
+  color: rgba(0,207,255,.18);
+  margin-bottom: 15px;
+}
+
+.project-card h3 {
+  line-height: 1.6;
+}
+
+.project-card i {
+  color: var(--cyan);
+  margin-right: 8px;
+}
+
+/* CERTIFICATIONS */
+
+.certificate {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid rgba(0,207,255,.16);
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.certificate:hover {
+  border-color: var(--cyan);
+  transform: translateX(5px);
+}
+
+.certificate i {
+  color: var(--cyan);
+  font-size: 21px;
+  margin-top: 3px;
+}
+
+.certificate h3 {
+  font-size: 13px;
+  line-height: 1.6;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.certificate p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* LANGUAGES */
+
+.language {
+  margin-bottom: 22px;
+}
+
+.language strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.language span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* GITHUB */
+
+.stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.stats img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(0,207,255,.2);
+}
+
+/* CONTACT */
+
+.contact {
+  text-align: center;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 23px;
+  flex-wrap: wrap;
+  margin: 35px 0;
+}
+
+.socials a {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  font-size: 23px;
+  text-decoration: none;
+  border: 1px solid rgba(0,207,255,.4);
+  background: rgba(0,207,255,.08);
+  transition: .3s;
+}
+
+.socials a:hover {
+  transform: translateY(-8px);
+  color: #000;
+  background: var(--cyan);
+  box-shadow: 0 0 25px rgba(0,207,255,.5);
+}
+
+footer {
+  text-align: center;
+  padding: 28px;
+  color: #78869e;
+  font-size: 11px;
+  border-top: 1px solid rgba(0,207,255,.15);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+  nav {
+    padding: 15px 5%;
+  }
+
+  nav .links {
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 9px;
+  }
+
+  .logo {
+    font-size: 12px;
+  }
+
+  section {
+    padding: 80px 6%;
+  }
+
+  .card {
+    padding: 22px;
+  }
+}
+
+@media(max-width:420px) {
+  nav .links {
+    gap: 7px;
+  }
+
+  nav a {
+    font-size: 8px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="universe"></canvas>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <div class="logo">ATULYA.RS</div>
+
+  <div class="links">
+    <a href="#about">ABOUT</a>
+    <a href="#education">EDUCATION</a>
+    <a href="#experience">EXPERIENCE</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="tag">WELCOME TO MY DIGITAL UNIVERSE</div>
+
+  <h1>ATULYA RAJ SINGH</h1>
+
+  <h2>Computer Science | Data Science | AI & ML</h2>
+
+  <p>
+    Transforming ideas into intelligent solutions.
+    Exploring the intersection of technology, data,
+    artificial intelligence and innovation.
+
+    Building projects that solve real-world problems.
+  </p>
+
+  <div class="location">
+    <i class="fa-solid fa-location-dot"></i>
+    New Delhi, India
+  </div>
+
+  <a href="#about" class="btn">
+    EXPLORE MY UNIVERSE
+    <i class="fa-solid fa-arrow-down"></i>
+  </a>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <h2 class="heading">ABOUT <span>ME</span></h2>
+
+  <div class="card">
+
+    <h3><i class="fa-solid fa-user-astronaut"></i> Who Am I?</h3>
+
+    <p>
+      A passionate and motivated Computer Science student
+      and a Data Analyst with hands-on experience in web
+      development, data visualisation and analytics, and
+      machine learning.
+
+      Skilled in Python, C, C++, spreadsheets and Excel,
+      with a strong desire to solve real-world problems
+      through technology. Aspire to work with an
+      organisation where I can contribute, innovate
+      and continuously grow.
+    </p>
+
+    <br>
+
+    <p>
+      <strong>Name:</strong> Atulya Raj Singh<br>
+      <strong>Location:</strong> New Delhi, India<br>
+      <strong>Phone:</strong> +91 9911593339<br>
+      <strong>Email:</strong> work.atulyarajsingh@gmail.com
+    </p>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+  <h2 class="heading">MY <span>EDUCATION</span></h2>
+
+  <div class="grid">
+
+    <div class="card education-card">
+
+      <div class="date">2022 – PRESENT</div>
+
+      <h3>AMITY UNIVERSITY</h3>
+
+      <h4>Noida, Uttar Pradesh</h4>
+
+      <p>
+        Bachelor of Technology<br>
+        Computer Science & Engineering
+        (Data Science)
+      </p>
+
+      <br>
+
+      <p>
+        <strong>Cumulative GPA:</strong> 7.0/10
+      </p>
+
+    </div>
+
+    <div class="card education-card">
+
+      <div class="date">2022</div>
+
+      <h3>AJD SHIKSHA SADAN</h3>
+
+      <h4>Najafgarh, New Delhi</h4>
+
+      <p>
+        Class XII (CBSE)
+      </p>
+
+      <br>
+
+      <p>
+        <strong>Percentage:</strong> ~74.4%
+      </p>
+
+    </div>
+
+    <div class="card education-card">
+
+      <div class="date">2020</div>
+
+      <h3>SACHDEVA GLOBAL SCHOOL</h3>
+
+      <h4>Dwarka, New Delhi</h4>
+
+      <p>
+        Class X (CBSE)
+      </p>
+
+      <br>
+
+      <p>
+        <strong>Percentage:</strong> ~79.4%
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- WORK EXPERIENCE -->
+
+<section id="experience">
+
+  <h2 class="heading">WORK <span>EXPERIENCE</span></h2>
+
+  <div class="grid">
+
+    <div class="card experience-card">
+
+      <div class="date">SEPTEMBER 2024 – APRIL 2025</div>
+
+      <h3>KIND BEINGS NGO</h3>
+
+      <div class="role">Student Volunteer / Intern</div>
+
+      <div class="place">
+        <i class="fa-solid fa-location-dot"></i>
+        Noida, Uttar Pradesh
+      </div>
+
+    </div>
+
+    <div class="card experience-card">
+
+      <div class="date">MAY 2025 – JULY 2025</div>
+
+      <h3>EDGENIUS SKILLFIED MENTOR PVT LTD</h3>
+
+      <div class="role">Data Science Intern</div>
+
+      <div class="place">
+        <i class="fa-solid fa-location-dot"></i>
+        Ghaziabad, Uttar Pradesh
+      </div>
+
+    </div>
+
+    <div class="card experience-card">
+
+      <div class="date">MAY 2026 – JULY 2026</div>
+
+      <h3>ZIDIO DEVELOPMENT</h3>
+
+      <div class="role">Data Analytics Intern</div>
+
+      <div class="place">
+        <i class="fa-solid fa-location-dot"></i>
+        Bengaluru, Karnataka
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+  <h2 class="heading">MY <span>SKILLS</span></h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3><i class="fa-solid fa-code"></i> Programming</h3>
+      <span class="skill">Python</span>
+      <span class="skill">C++</span>
+      <span class="skill">SQL</span>
+    </div>
+
+    <div class="card">
+      <h3><i class="fa-solid fa-chart-line"></i> Data Science & Analytics</h3>
+      <span class="skill">Data Analysis</span>
+      <span class="skill">Data Science</span>
+      <span class="skill">Data Preprocessing</span>
+      <span class="skill">Predictive Analytics</span>
+      <span class="skill">Data Visualization</span>
+      <span class="skill">Business Analytics</span>
+    </div>
+
+    <div class="card">
+      <h3><i class="fa-solid fa-brain"></i> AI & Machine Learning</h3>
+      <span class="skill">Machine Learning</span>
+      <span class="skill">Deep Learning</span>
+      <span class="skill">Computer Vision</span>
+      <span class="skill">Neural Style Transfer</span>
+      <span class="skill">OpenCV</span>
+      <span class="skill">VGG19</span>
+    </div>
+
+    <div class="card">
+      <h3><i class="fa-solid fa-cloud"></i> MLOps & Deployment</h3>
+      <span class="skill">MLOps</span>
+      <span class="skill">MLflow</span>
+      <span class="skill">FastAPI</span>
+      <span class="skill">Docker</span>
+      <span class="skill">Model Deployment</span>
+      <span class="skill">Model Monitoring</span>
+    </div>
+
+    <div class="card">
+      <h3><i class="fa-solid fa-screwdriver-wrench"></i> BI & Tools</h3>
+      <span class="skill">Power BI</span>
+      <span class="skill">Excel & Word</span>
+      <span class="skill">Streamlit</span>
+      <span class="skill">Git</span>
+      <span class="skill">GitHub</span>
+      <span class="skill">VS Code</span>
+      <span class="skill">Google Colab</span>
+    </div>
+
+    <div class="card">
+      <h3><i class="fa-solid fa-lightbulb"></i> Soft Skills</h3>
+      <span class="skill">Problem Solving</span>
+      <span class="skill">Analytical Thinking</span>
+      <span class="skill">Communication</span>
+      <span class="skill">Teamwork</span>
+      <span class="skill">Leadership</span>
+      <span class="skill">Adaptability</span>
+      <span class="skill">Time Management</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+  <h2 class="heading">MY <span>PROJECTS</span></h2>
+
+  <div class="grid">
+
+    <div class="card project-card">
+      <div class="number">01</div>
+      <h3>
+        <i class="fa-solid fa-globe"></i>
+        WEBSITE FOR AN INTERNATIONAL GERMAN-BASED RESTAURANT CHAIN
+      </h3>
+      <p>Web development project.</p>
+    </div>
+
+    <div class="card project-card">
+      <div class="number">02</div>
+      <h3>
+        <i class="fa-solid fa-chart-pie"></i>
+        RETAILPULSE – AI-POWERED CUSTOMER ANALYTICS & DEMAND FORECASTING
+      </h3>
+      <p>Customer analytics and demand forecasting platform.</p>
+    </div>
+
+    <div class="card project-card">
+      <div class="number">03</div>
+      <h3>
+        <i class="fa-solid fa-image"></i>
+        IMAGE STYLING USING NEURAL STYLE TRANSFER (NST)
+      </h3>
+      <p>Deep learning and computer vision project.</p>
+    </div>
+
+    <div class="card project-card">
+      <div class="number">04</div>
+      <h3>
+        <i class="fa-solid fa-eye"></i>
+        FAKE IMAGE DETECTION MODEL
+      </h3>
+      <p>AI and machine learning project.</p>
+    </div>
+
+    <div class="card project-card">
+      <div class="number">05</div>
+      <h3>
+        <i class="fa-solid fa-trophy"></i>
+        IPL WIN PREDICTOR
+      </h3>
+      <p>Sports analytics and predictive modelling project.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+
+  <h2 class="heading">MY <span>CERTIFICATIONS</span></h2>
+
+  <div class="grid">
+
+    <div class="certificate">
+      <i class="fa-solid fa-certificate"></i>
+      <div>
+        <h3>Kind Beings NGO Certification</h3>
+        <p>April 2025</p>
+      </div>
+    </div>
+
+    <div class="certificate">
+      <i class="fa-solid fa-award"></i>
+      <div>
+        <h3>Edgenius Skillfied Mentor Pvt Ltd – Internship Certificate</h3>
+        <p>May – July 2025</p>
+      </div>
+    </div>
+
+    <div class="certificate">
+      <i class="fa-solid fa-award"></i>
+      <div>
+        <h3>Zidio Development – Training & Internship Certificate</h3>
+        <p>July 2026</p>
+      </div>
+    </div>
+
+    <div class="certificate">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <div>
+        <h3>Python for Data Science – NPTEL (IIT Madras)</h3>
+        <p>February 2024</p>
+      </div>
+    </div>
+
+    <div class="certificate">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <div>
+        <h3>Technical Communication for Engineers – NPTEL</h3>
+        <p>August 2024</p>
+      </div>
+    </div>
+
+    <div class="certificate">
+      <i class="fa-solid fa-chart-column"></i>
+      <div>
+        <h3>Tata x Forage – Data Analyzation</h3>
+        <p>July 2025</p>
+      </div>
+    </div>
+
+    <div class="certificate">
+      <i class="fa-solid fa-chart-line"></i>
+      <div>
+        <h3>Tata x Forage – ESG and Visualization using Power BI</h3>
+        <p>June 2025</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LANGUAGES -->
+
+<section id="languages">
+
+  <h2 class="heading">LANGU<span>AGES</span></h2>
+
+  <div class="card">
+
+    <div class="language">
+      <strong>English</strong>
+      <span>Full professional proficiency</span>
+    </div>
+
+    <div class="language">
+      <strong>Hindi</strong>
+      <span>Native or bilingual proficiency</span>
+    </div>
+
+    <div class="language">
+      <strong>French</strong>
+      <span>Elementary proficiency</span>
+    </div>
+
+    <div class="language">
+      <strong>German</strong>
+      <span>Elementary proficiency</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- GITHUB STATISTICS -->
+
+<section id="stats">
+
+  <h2 class="heading">GITHUB <span>STATISTICS</span></h2>
+
+  <div class="stats">
+
+    <img
+      src="https://github-readme-stats.vercel.app/api/top-langs/?username=AtulyaRajSingh&theme=dark&hide_border=true&include_all_commits=true&count_private=false&layout=compact"
+      alt="Atulya's GitHub top languages"
+      loading="lazy"
+    >
+
+  </div>
+
+  <p style="text-align:center;color:#9eabc2;margin-top:22px;font-size:12px">
+    Explore my programming languages and development activity.
+  </p>
+
+  <div style="text-align:center">
+    <a href="https://github.com/AtulyaRajSingh"
+       target="_blank" rel="noopener noreferrer"
+       class="btn">
+      <i class="fa-brands fa-github"></i>
+      VISIT MY GITHUB
+    </a>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+  <h2 class="heading">CONNECT <span>WITH ME</span></h2>
+
+  <div class="card">
+
+    <h3>LET'S CONNECT & COLLABORATE</h3>
+
+    <p>
+      Have an idea, opportunity or project in mind?
+      Feel free to connect with me.
+    </p>
+
+    <div class="socials">
+
+      <a href="https://www.linkedin.com/in/atulya-raj-singh/"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="LinkedIn" title="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+
+      <a href="https://www.youtube.com/@aaatulyaaa"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="YouTube" title="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
+
+      <a href="mailto:work.atulyarajsingh@gmail.com"
+         aria-label="Email" title="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+
+      <a href="tel:+919911593339"
+         aria-label="Call" title="Call">
+        <i class="fa-solid fa-phone"></i>
+      </a>
+
+    </div>
+
+    <p>
+      <i class="fa-solid fa-location-dot"></i>
+      New Delhi, India
+    </p>
+
+    <p style="margin-top:12px">
+      work.atulyarajsingh@gmail.com
+    </p>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 ATULYA RAJ SINGH
+  <br><br>
+  DESIGNED IN THE DIGITAL UNIVERSE
+</footer>
+
+<!-- DIGITAL BLACK HOLE ANIMATION -->
+
+<script>
+
+const canvas = document.getElementById("universe");
+const ctx = canvas.getContext("2d");
+
+let w, h;
+let particles = [];
+
+const mouse = {x:-1000,y:-1000};
+
+const characters =
+"01010101010101010101{}[]<>/\\PYTHONC++SQL";
+
+function resize() {
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  w = window.innerWidth;
+  h = window.innerHeight;
+
+  canvas.width = w*dpr;
+  canvas.height = h*dpr;
+
+  canvas.style.width = w+"px";
+  canvas.style.height = h+"px";
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  createParticles();
+}
+
+function createParticles() {
+
+  particles = [];
+
+  const total = Math.min(
+    2200,
+    Math.max(900,Math.floor(w*h/300))
+  );
+
+  for(let i=0;i<total;i++) {
+
+    particles.push({
+
+      x:Math.random()*w,
+      y:Math.random()*h,
+
+      char:characters[
+        Math.floor(Math.random()*characters.length)
+      ],
+
+      size:Math.random()*8+5,
+
+      speed:Math.random()*.8+.2,
+
+      alpha:Math.random()*.65+.2,
+
+      drift:Math.random()*.5
+
+    });
+
+  }
+}
+
+/* LARGER CENTRAL BLACK HOLE */
+
+function drawBlackHole(time) {
+
+  const x = w*.5;
+  const y = h*.47;
+
+  const pulse = Math.sin(time*.0007)*7;
+
+  ctx.save();
+
+  ctx.translate(x,y);
+
+  /* Outer blue-purple cosmic glow */
+
+  let outer = ctx.createRadialGradient(
+    0,0,65,0,0,340+pulse
+  );
+
+  outer.addColorStop(0,"rgba(0,0,0,1)");
+  outer.addColorStop(.35,"rgba(5,15,45,.95)");
+  outer.addColorStop(.58,"rgba(0,120,255,.2)");
+  outer.addColorStop(.78,"rgba(125,40,255,.12)");
+  outer.addColorStop(1,"rgba(0,0,0,0)");
+
+  ctx.fillStyle = outer;
+
+  ctx.beginPath();
+  ctx.arc(0,0,340+pulse,0,Math.PI*2);
+  ctx.fill();
+
+  /* Accretion disk */
+
+  ctx.rotate(-.23);
+
+  ctx.save();
+  ctx.scale(1,.38);
+
+  const disk = ctx.createRadialGradient(
+    0,0,85,0,0,265+pulse
+  );
+
+  disk.addColorStop(0,"#000");
+  disk.addColorStop(.38,"#000");
+  disk.addColorStop(.50,"rgba(0,0,0,1)");
+  disk.addColorStop(.57,"rgba(0,120,255,.95)");
+  disk.addColorStop(.66,"rgba(0,220,255,.95)");
+  disk.addColorStop(.78,"rgba(105,65,255,.8)");
+  disk.addColorStop(.90,"rgba(255,130,80,.35)");
+  disk.addColorStop(1,"rgba(0,0,0,0)");
+
+  ctx.fillStyle = disk;
+
+  ctx.beginPath();
+  ctx.arc(0,0,265+pulse,0,Math.PI*2);
+  ctx.fill();
+
+  /* Rotating energy streaks */
+
+  for(let i=0;i<85;i++) {
+
+    const angle = time*.00022+i*.075;
+
+    const radius = 120+(i%15)*8;
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+      Math.cos(angle)*radius,
+      Math.sin(angle)*radius,
+      35,5,angle,0,Math.PI*1.5
+    );
+
+    ctx.strokeStyle =
+      i%2===0
+      ? "rgba(0,220,255,.32)"
+      : "rgba(155,85,255,.3)";
+
+    ctx.lineWidth = 2;
+
+    ctx.stroke();
+
+  }
+
+  ctx.restore();
+
+  /* Event horizon */
+
+  const core = ctx.createRadialGradient(
+    0,0,5,0,0,115
+  );
+
+  core.addColorStop(0,"#000");
+  core.addColorStop(.85,"#000");
+  core.addColorStop(1,"rgba(0,0,0,.98)");
+
+  ctx.fillStyle = core;
+
+  ctx.beginPath();
+  ctx.arc(0,0,115,0,Math.PI*2);
+  ctx.fill();
+
+  /* Bright inner rim */
+
+  ctx.beginPath();
+  ctx.ellipse(0,0,118,45,0,0,Math.PI*2);
+
+  ctx.strokeStyle = "rgba(0,200,255,.45)";
+  ctx.lineWidth = 3;
+  ctx.shadowBlur = 25;
+  ctx.shadowColor = "#008cff";
+
+  ctx.stroke();
+
+  ctx.restore();
+
+}
+
+/* ANIMATED BLUE CODE */
+
+function animate(time) {
+
+  ctx.clearRect(0,0,w,h);
+
+  drawBlackHole(time);
+
+  const cx = w*.5;
+  const cy = h*.47;
+
+  particles.forEach(p=>{
+
+    const dx = p.x-cx;
+    const dy = p.y-cy;
+
+    const distance = Math.sqrt(dx*dx+dy*dy);
+
+    const influence = Math.max(
+      0,1-distance/390
+    );
+
+    /* Natural movement */
+
+    p.y += p.speed;
+
+    p.x += Math.sin(
+      time*.0004+p.y*.005
+    )*p.drift;
+
+    /* Gentle gravitational bending */
+
+    p.x += -dy*.00065*influence;
+    p.y += dx*.00065*influence;
+
+    /* Mouse interaction */
+
+    const mx = p.x-mouse.x;
+    const my = p.y-mouse.y;
+
+    const md = Math.sqrt(mx*mx+my*my);
+
+    if(md<110 && md>0) {
+
+      p.x += mx/md*1.2;
+      p.y += my/md*1.2;
+
+    }
+
+    /* Reset particles */
+
+    if(p.y>h+20) {
+      p.y=-20;
+      p.x=Math.random()*w;
+    }
+
+    if(p.x<-20) p.x=w+20;
+    if(p.x>w+20) p.x=-20;
+
+    /* Blue digital characters */
+
+    ctx.font = `${p.size}px monospace`;
+
+    ctx.fillStyle =
+      `rgba(0,180,255,${p.alpha})`;
+
+    ctx.fillText(p.char,p.x,p.y);
+
+  });
+
+  requestAnimationFrame(animate);
+
+}
+
+/* EVENTS */
+
+window.addEventListener("resize",resize);
+
+window.addEventListener("mousemove",e=>{
+
+  mouse.x=e.clientX;
+  mouse.y=e.clientY;
+
+});
+
+window.addEventListener("touchmove",e=>{
+
+  if(e.touches.length) {
+
+    mouse.x=e.touches[0].clientX;
+    mouse.y=e.touches[0].clientY;
+
+  }
+
+},{passive:true});
+
+resize();
+
+requestAnimationFrame(animate);
+
+</script>
+
+</body>
+</html>
